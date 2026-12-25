@@ -668,6 +668,12 @@
               "Car": "Car"
             },
             {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
+            },
+            {
               "name": "ShakeModel3D",
               "type": "ShakeObject3D::ShakeModel3D",
               "TranslationAmplitudeX": 0,
@@ -738,6 +744,7 @@
         {
           "assetStoreId": "",
           "name": "BlackOpponent",
+          "persistentUuid": "98cf5cfa-7671-4d75-94a7-84cee225c390",
           "type": "Scene3D::Model3DObject",
           "variables": [],
           "effects": [],
@@ -756,6 +763,12 @@
               "name": "CarAI",
               "type": "Car::CarAI",
               "Car": "Car"
+            },
+            {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
             },
             {
               "name": "ShakeModel3D",
@@ -848,6 +861,12 @@
               "Car": "Car"
             },
             {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
+            },
+            {
               "name": "ShakeModel3D",
               "type": "ShakeObject3D::ShakeModel3D",
               "TranslationAmplitudeX": 0,
@@ -936,6 +955,12 @@
               "name": "CarAI",
               "type": "Car::CarAI",
               "Car": "Car"
+            },
+            {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
             },
             {
               "name": "ShakeModel3D",
@@ -1028,6 +1053,12 @@
               "Car": "Car"
             },
             {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
+            },
+            {
               "name": "ShakeModel3D",
               "type": "ShakeObject3D::ShakeModel3D",
               "TranslationAmplitudeX": 0,
@@ -1116,6 +1147,12 @@
               "name": "CarAI",
               "type": "Car::CarAI",
               "Car": "Car"
+            },
+            {
+              "name": "MultiplayerObject",
+              "type": "Multiplayer::MultiplayerObjectBehavior",
+              "playerNumber": 0,
+              "actionOnPlayerDisconnect": "DestroyObject"
             },
             {
               "name": "ShakeModel3D",
@@ -1854,13 +1891,13 @@
           "effects": [],
           "behaviors": [
             {
+              "name": "Anchor",
+              "type": "AnchorBehavior::AnchorBehavior",
               "bottomEdgeAnchor": 0,
               "leftEdgeAnchor": 4,
-              "name": "Anchor",
               "relativeToOriginalWindowSize": true,
               "rightEdgeAnchor": 4,
               "topEdgeAnchor": 0,
-              "type": "AnchorBehavior::AnchorBehavior",
               "useLegacyBottomAndRightAnchors": false
             }
           ],
@@ -1907,13 +1944,13 @@
           "effects": [],
           "behaviors": [
             {
+              "name": "Anchor",
+              "type": "AnchorBehavior::AnchorBehavior",
               "bottomEdgeAnchor": 0,
               "leftEdgeAnchor": 4,
-              "name": "Anchor",
               "relativeToOriginalWindowSize": true,
               "rightEdgeAnchor": 4,
               "topEdgeAnchor": 0,
-              "type": "AnchorBehavior::AnchorBehavior",
               "useLegacyBottomAndRightAnchors": false
             }
           ],
@@ -2175,233 +2212,409 @@
           "actions": [
             {
               "type": {
-                "value": "BuiltinExternalLayouts::CreateObjectsFromExternalLayout"
+                "value": "Multiplayer::DisableVariableSynchronization"
               },
               "parameters": [
                 "",
-                "\"Level\" + Level",
-                "0",
-                "0",
+                "PlayerName"
+              ]
+            },
+            {
+              "type": {
+                "value": "Multiplayer::DisableVariableSynchronization"
+              },
+              "parameters": [
+                "",
+                "Score"
+              ]
+            },
+            {
+              "type": {
+                "value": "Multiplayer::DisableVariableSynchronization"
+              },
+              "parameters": [
+                "",
+                "CarRotation"
+              ]
+            },
+            {
+              "type": {
+                "value": "SetWindowSize"
+              },
+              "parameters": [
+                "",
+                "640",
+                "360",
                 ""
               ]
+            },
+            {
+              "type": {
+                "value": "Multiplayer::SetObjectsSynchronizationRate"
+              },
+              "parameters": [
+                "=",
+                "30"
+              ]
             }
-          ]
-        },
-        {
-          "colorB": 228,
-          "colorG": 176,
-          "colorR": 74,
-          "creationTime": 0,
-          "name": "Place cars on the road",
-          "source": "",
-          "type": "BuiltinCommonInstructions::Group",
+          ],
           "events": [
             {
-              "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [
-                {
-                  "type": {
-                    "value": "SceneJustBegins"
-                  },
-                  "parameters": [
-                    ""
-                  ]
-                }
-              ],
-              "actions": [
-                {
-                  "type": {
-                    "value": "Level::BuildTrack"
-                  },
-                  "parameters": [
-                    "",
-                    "\"Road\"",
-                    "RoadTile",
-                    "RoadTileBehavior",
-                    "Start",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Car::CreateCar"
-                  },
-                  "parameters": [
-                    "",
-                    "Player",
-                    "Car",
-                    "\"Road\"",
-                    "0",
-                    "0",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "Create"
-                  },
-                  "parameters": [
-                    "",
-                    "FinishLine",
-                    "Player.X()",
-                    "Player.Y()",
-                    ""
-                  ]
-                },
-                {
-                  "type": {
-                    "value": "SetAngle"
-                  },
-                  "parameters": [
-                    "FinishLine",
-                    "=",
-                    "CurvedMovement::PathAngle(\"Road\", 0)"
-                  ]
-                }
-              ],
+              "colorB": 228,
+              "colorG": 176,
+              "colorR": 74,
+              "creationTime": 0,
+              "name": "Setup the level",
+              "source": "",
+              "type": "BuiltinCommonInstructions::Group",
               "events": [
                 {
                   "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "SceneInstancesCount"
+                      },
+                      "parameters": [
+                        "",
+                        "RoadTile",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ],
                   "actions": [],
                   "events": [
                     {
-                      "type": "BuiltinCommonInstructions::Repeat",
-                      "repeatExpression": "3",
+                      "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [],
                       "actions": [
                         {
                           "type": {
-                            "value": "Car::CreateCar"
+                            "value": "BuiltinExternalLayouts::CreateObjectsFromExternalLayout"
                           },
                           "parameters": [
                             "",
-                            "YellowOpponent",
-                            "Car",
+                            "\"Level\" + Level",
+                            "0",
+                            "0",
+                            ""
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "Level::BuildTrack"
+                          },
+                          "parameters": [
+                            "",
                             "\"Road\"",
-                            "deltaPathPosition + 100",
-                            "6",
+                            "RoadTile",
+                            "RoadTileBehavior",
+                            "Start",
                             ""
                           ]
                         },
                         {
                           "type": {
-                            "value": "Car::CreateCar"
+                            "value": "Create"
                           },
                           "parameters": [
                             "",
-                            "BlueOpponent",
-                            "Car",
-                            "\"Road\"",
-                            "deltaPathPosition + 200",
-                            "-6",
+                            "FinishLine",
+                            "Level::StartX()",
+                            "Level::StartY()",
                             ""
                           ]
                         },
                         {
                           "type": {
-                            "value": "Car::CreateCar"
+                            "value": "SetAngle"
                           },
                           "parameters": [
-                            "",
-                            "WhiteOpponent",
-                            "Car",
-                            "\"Road\"",
-                            "deltaPathPosition + 300",
-                            "6",
-                            ""
+                            "FinishLine",
+                            "=",
+                            "CurvedMovement::PathAngle(\"Road\", 0)"
                           ]
                         },
                         {
                           "type": {
-                            "value": "Car::CreateCar"
+                            "value": "DebuggerTools::ConsoleLog"
                           },
                           "parameters": [
-                            "",
-                            "GreenOpponent",
-                            "Car",
-                            "\"Road\"",
-                            "deltaPathPosition + 400",
-                            "-6",
+                            "\"Initialize level \" + Level",
+                            "\"info\"",
                             ""
+                          ]
+                        }
+                      ],
+                      "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [
+                            {
+                              "type": {
+                                "value": "BuiltinCommonInstructions::Or"
+                              },
+                              "parameters": [],
+                              "subInstructions": [
+                                {
+                                  "type": {
+                                    "value": "Multiplayer::IsPlayerHost"
+                                  },
+                                  "parameters": []
+                                },
+                                {
+                                  "type": {
+                                    "inverted": true,
+                                    "value": "Multiplayer::IsLobbyGameRunning"
+                                  },
+                                  "parameters": []
+                                }
+                              ]
+                            }
+                          ],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "DebuggerTools::ConsoleLog"
+                              },
+                              "parameters": [
+                                "\"Create the game\"",
+                                "\"info\"",
+                                ""
+                              ]
+                            }
+                          ],
+                          "events": [
+                            {
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [],
+                              "actions": [
+                                {
+                                  "type": {
+                                    "value": "Car::CreateCar"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "Player",
+                                    "Car",
+                                    "\"Road\"",
+                                    "0",
+                                    "0",
+                                    ""
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [],
+                              "actions": [],
+                              "events": [
+                                {
+                                  "type": "BuiltinCommonInstructions::Repeat",
+                                  "repeatExpression": "3",
+                                  "conditions": [],
+                                  "actions": [
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "YellowOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 100",
+                                        "6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "BlueOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 200",
+                                        "-6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "WhiteOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 300",
+                                        "6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "GreenOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 400",
+                                        "-6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "BlackOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 500",
+                                        "6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "SetNumberVariable"
+                                      },
+                                      "parameters": [
+                                        "deltaPathPosition",
+                                        "+",
+                                        "500"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "variables": [
+                                {
+                                  "name": "deltaPathPosition",
+                                  "type": "number",
+                                  "value": 0
+                                }
+                              ]
+                            },
+                            {
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [],
+                              "actions": [
+                                {
+                                  "type": {
+                                    "value": "ActivateBehavior"
+                                  },
+                                  "parameters": [
+                                    "Car",
+                                    "SpeedPathMovement",
+                                    "no"
+                                  ]
+                                },
+                                {
+                                  "type": {
+                                    "value": "Car::Car::Move"
+                                  },
+                                  "parameters": [
+                                    "Car",
+                                    "Car",
+                                    ""
+                                  ]
+                                }
+                              ]
+                            }
                           ]
                         },
                         {
-                          "type": {
-                            "value": "Car::CreateCar"
-                          },
-                          "parameters": [
-                            "",
-                            "BlackOpponent",
-                            "Car",
-                            "\"Road\"",
-                            "deltaPathPosition + 500",
-                            "6",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "SetNumberVariable"
-                          },
-                          "parameters": [
-                            "deltaPathPosition",
-                            "+",
-                            "500"
+                          "type": "BuiltinCommonInstructions::Else",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Car::CreateCar"
+                              },
+                              "parameters": [
+                                "",
+                                "Player",
+                                "Car",
+                                "\"Road\"",
+                                "SceneInstancesCount(Player) * 50",
+                                "0",
+                                ""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "Multiplayer::MultiplayerObjectBehavior::TakeObjectOwnership"
+                              },
+                              "parameters": [
+                                "Player",
+                                "MultiplayerObject"
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "Car::Car::Move"
+                              },
+                              "parameters": [
+                                "Player",
+                                "Car",
+                                ""
+                              ]
+                            },
+                            {
+                              "type": {
+                                "value": "DebuggerTools::ConsoleLog"
+                              },
+                              "parameters": [
+                                "\"Join the game\"",
+                                "\"info\"",
+                                ""
+                              ]
+                            }
                           ]
                         }
                       ]
                     }
-                  ],
-                  "variables": [
-                    {
-                      "name": "deltaPathPosition",
-                      "type": "number",
-                      "value": 0
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "Scene3D::Base3DBehavior::SetZ"
-                      },
-                      "parameters": [
-                        "Car",
-                        "Object3D",
-                        "=",
-                        "1"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ActivateBehavior"
-                      },
-                      "parameters": [
-                        "Car",
-                        "SpeedPathMovement",
-                        "no"
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "Car::Car::Move"
-                      },
-                      "parameters": [
-                        "Car",
-                        "Car",
-                        ""
-                      ]
-                    }
                   ]
                 }
+              ],
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "disabled": true,
+          "type": "BuiltinCommonInstructions::Standard",
+          "conditions": [],
+          "actions": [
+            {
+              "type": {
+                "value": "DebuggerTools::ConsoleLog"
+              },
+              "parameters": [
+                "\"Opponents: \" + ToString(SceneInstancesCount(Opponent))",
+                "\"info\"",
+                ""
               ]
             }
-          ],
-          "parameters": []
+          ]
         },
         {
           "colorB": 228,
@@ -2493,40 +2706,12 @@
                   "actions": [
                     {
                       "type": {
-                        "value": "HideLayer"
-                      },
-                      "parameters": [
-                        "",
-                        "\"UI\""
-                      ]
-                    },
-                    {
-                      "type": {
                         "value": "SetStringVariable"
                       },
                       "parameters": [
                         "GameState",
                         "=",
                         "\"Started\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ResetTimer"
-                      },
-                      "parameters": [
-                        "",
-                        "\"ScoreTimer\""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "ActivateBehavior"
-                      },
-                      "parameters": [
-                        "Car",
-                        "SpeedPathMovement",
-                        "yes"
                       ]
                     }
                   ]
@@ -2559,30 +2744,78 @@
                   ]
                 }
               ],
-              "actions": [
+              "actions": [],
+              "events": [
                 {
-                  "type": {
-                    "value": "Car::Car::Move"
-                  },
-                  "parameters": [
-                    "Car",
-                    "Car",
-                    ""
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "BuiltinCommonInstructions::Once"
+                      },
+                      "parameters": []
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "HideLayer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"UI\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ResetTimer"
+                      },
+                      "parameters": [
+                        "",
+                        "\"ScoreTimer\""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "ActivateBehavior"
+                      },
+                      "parameters": [
+                        "Car",
+                        "SpeedPathMovement",
+                        "yes"
+                      ]
+                    }
                   ]
                 },
                 {
-                  "type": {
-                    "value": "Car::Bounce"
-                  },
-                  "parameters": [
-                    "",
-                    "Car",
-                    "Car",
-                    "SpeedPathMovement",
-                    "Car",
-                    "Car",
-                    "SpeedPathMovement",
-                    ""
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "Car::Car::Move"
+                      },
+                      "parameters": [
+                        "Car",
+                        "Car",
+                        ""
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "Car::Bounce"
+                      },
+                      "parameters": [
+                        "",
+                        "Car",
+                        "Car",
+                        "SpeedPathMovement",
+                        "Car",
+                        "Car",
+                        "SpeedPathMovement",
+                        ""
+                      ]
+                    }
                   ]
                 }
               ]
@@ -2601,7 +2834,17 @@
           "events": [
             {
               "type": "BuiltinCommonInstructions::Standard",
-              "conditions": [],
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Multiplayer::MultiplayerObjectBehavior::IsObjectOwnedByCurrentPlayer"
+                  },
+                  "parameters": [
+                    "Player",
+                    "MultiplayerObject"
+                  ]
+                }
+              ],
               "actions": [
                 {
                   "type": {
@@ -2817,127 +3060,144 @@
                   "conditions": [
                     {
                       "type": {
-                        "value": "Car::Car::TurnSpeed"
+                        "value": "Multiplayer::MultiplayerObjectBehavior::IsObjectOwnedByCurrentPlayer"
                       },
                       "parameters": [
                         "Player",
-                        "Car",
-                        "<",
-                        "0",
-                        ""
+                        "MultiplayerObject"
+                      ]
+                    }
+                  ],
+                  "actions": [],
+                  "events": [
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "Car::Car::TurnSpeed"
+                          },
+                          "parameters": [
+                            "Player",
+                            "Car",
+                            "<",
+                            "0",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::Once"
+                          },
+                          "parameters": []
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "Tween::TweenSceneVariableNumber3"
+                          },
+                          "parameters": [
+                            "",
+                            "\"CarRotation\"",
+                            "CarRotation",
+                            "-10",
+                            "\"easeOutCubic\"",
+                            "0.5"
+                          ]
+                        }
                       ]
                     },
                     {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::Once"
-                      },
-                      "parameters": []
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "Tween::TweenSceneVariableNumber3"
-                      },
-                      "parameters": [
-                        "",
-                        "\"CarRotation\"",
-                        "CarRotation",
-                        "-10",
-                        "\"easeOutCubic\"",
-                        "0.5"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "Car::Car::TurnSpeed"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Car",
-                        ">",
-                        "0",
-                        ""
-                      ]
-                    },
-                    {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::Once"
-                      },
-                      "parameters": []
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "Tween::TweenSceneVariableNumber3"
-                      },
-                      "parameters": [
-                        "",
-                        "\"CarRotation\"",
-                        "CarRotation",
-                        "10",
-                        "\"easeOutCubic\"",
-                        "0.5"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "Car::Car::TurnSpeed"
-                      },
-                      "parameters": [
-                        "Player",
-                        "Car",
-                        "=",
-                        "0",
-                        ""
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "Car::Car::TurnSpeed"
+                          },
+                          "parameters": [
+                            "Player",
+                            "Car",
+                            ">",
+                            "0",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::Once"
+                          },
+                          "parameters": []
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "Tween::TweenSceneVariableNumber3"
+                          },
+                          "parameters": [
+                            "",
+                            "\"CarRotation\"",
+                            "CarRotation",
+                            "10",
+                            "\"easeOutCubic\"",
+                            "0.5"
+                          ]
+                        }
                       ]
                     },
                     {
-                      "type": {
-                        "value": "BuiltinCommonInstructions::Once"
-                      },
-                      "parameters": []
-                    }
-                  ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "Tween::TweenSceneVariableNumber3"
-                      },
-                      "parameters": [
-                        "",
-                        "\"CarRotation\"",
-                        "CarRotation",
-                        "0",
-                        "\"easeOutCubic\"",
-                        "0.5"
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [
+                        {
+                          "type": {
+                            "value": "Car::Car::TurnSpeed"
+                          },
+                          "parameters": [
+                            "Player",
+                            "Car",
+                            "=",
+                            "0",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "BuiltinCommonInstructions::Once"
+                          },
+                          "parameters": []
+                        }
+                      ],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "Tween::TweenSceneVariableNumber3"
+                          },
+                          "parameters": [
+                            "",
+                            "\"CarRotation\"",
+                            "CarRotation",
+                            "0",
+                            "\"easeOutCubic\"",
+                            "0.5"
+                          ]
+                        }
                       ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": [
+                    },
                     {
-                      "type": {
-                        "value": "SetAngle"
-                      },
-                      "parameters": [
-                        "Player",
-                        "+",
-                        "CarRotation"
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetAngle"
+                          },
+                          "parameters": [
+                            "Player",
+                            "+",
+                            "CarRotation"
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -3201,6 +3461,10 @@
         {
           "name": "Flippable",
           "type": "FlippableCapability::FlippableBehavior"
+        },
+        {
+          "name": "MultiplayerObject",
+          "type": "Multiplayer::MultiplayerObjectBehavior"
         },
         {
           "name": "Object3D",
@@ -3826,6 +4090,7 @@
               ]
             },
             {
+              "disabled": true,
               "type": "BuiltinCommonInstructions::Standard",
               "conditions": [
                 {
@@ -3847,6 +4112,110 @@
                     "Level",
                     "=",
                     "RandomInRange(1, 3)"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Scene"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Game\"",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "disabled": true,
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "PanelSpriteButton::PanelSpriteButton::IsClicked"
+                  },
+                  "parameters": [
+                    "RandomButton",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Multiplayer::QuickJoinLobby"
+                  },
+                  "parameters": [
+                    "",
+                    "",
+                    ""
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Level",
+                    "=",
+                    "1"
+                  ]
+                },
+                {
+                  "type": {
+                    "value": "Scene"
+                  },
+                  "parameters": [
+                    "",
+                    "\"Game\"",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "PanelSpriteButton::PanelSpriteButton::IsClicked"
+                  },
+                  "parameters": [
+                    "RandomButton",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Multiplayer::OpenGameLobbies"
+                  },
+                  "parameters": [
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "Multiplayer::HasLobbyGameJustStarted"
+                  },
+                  "parameters": []
+                }
+              ],
+              "actions": [
+                {
+                  "type": {
+                    "value": "SetNumberVariable"
+                  },
+                  "parameters": [
+                    "Level",
+                    "=",
+                    "1"
                   ]
                 },
                 {
@@ -17878,7 +18247,7 @@
     {
       "author": "",
       "category": "Movement",
-      "dimension": "",
+      "dimension": "2D",
       "extensionNamespace": "",
       "fullName": "Curved movement",
       "gdevelopVersion": ">=5.5.222",
@@ -22303,11 +22672,10 @@
                   "conditions": [
                     {
                       "type": {
-                        "value": "CurvedMovement::SpeedPathMovement::PropertyViewpoint"
+                        "value": "StringVariable"
                       },
                       "parameters": [
-                        "Object",
-                        "Behavior",
+                        "Viewpoint",
                         "=",
                         "\"Top-down\""
                       ]
@@ -22332,11 +22700,10 @@
                   "conditions": [
                     {
                       "type": {
-                        "value": "CurvedMovement::SpeedPathMovement::PropertyViewpoint"
+                        "value": "StringVariable"
                       },
                       "parameters": [
-                        "Object",
-                        "Behavior",
+                        "Viewpoint",
                         "=",
                         "\"Isometry 2:1 (26.565°)\""
                       ]
@@ -23015,14 +23382,14 @@
               "name": "Y"
             },
             {
-              "value": "",
+              "value": "0",
               "type": "Number",
               "label": "",
               "hidden": true,
               "name": "PathAngle"
             },
             {
-              "value": "",
+              "value": "1",
               "type": "Number",
               "label": "",
               "hidden": true,
@@ -23254,6 +23621,38 @@
                         }
                       ],
                       "events": [
+                        {
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [
+                            {
+                              "type": {
+                                "inverted": true,
+                                "value": "CurvedMovement::SpeedPathMovement::IsTransformationUpToDate"
+                              },
+                              "parameters": [
+                                "Object",
+                                "Behavior",
+                                "PathScale",
+                                "PathAngle",
+                                ""
+                              ]
+                            }
+                          ],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "CurvedMovement::SpeedPathMovement::SetTransformation"
+                              },
+                              "parameters": [
+                                "Object",
+                                "Behavior",
+                                "PathScale",
+                                "PathAngle",
+                                ""
+                              ]
+                            }
+                          ]
+                        },
                         {
                           "type": "BuiltinCommonInstructions::Comment",
                           "color": {
@@ -24132,6 +24531,10 @@
                     "if (!curvedPath) {",
                     "    return;",
                     "}",
+                    "// It can happen in multiplayer games since the JS state is not synchonized.",
+                    "if (!behavior.curvedMovementExtension) {",
+                    "    return;",
+                    "}",
                     "",
                     "behavior.workingTransformation = behavior.workingTransformation || new gdjs.AffineTransformation();",
                     "/** @type {gdjs.AffineTransformation} */",
@@ -24142,7 +24545,7 @@
                     "    repetitionDone * behavior.PathEndX(),",
                     "    repetitionDone * behavior.PathEndY() / behavior.PathSpeedScaleY()",
                     ");",
-                    "transformation.preConcatenate(behavior.curvedMovementTransformation);",
+                    "transformation.preConcatenate(behavior.curvedMovementExtension.transformation);",
                     "",
                     "/** @type {number} */",
                     "const length = behavior.RepeatedPathPosition();",
@@ -25041,28 +25444,31 @@
               "functionType": "Action",
               "name": "SetTransformation",
               "private": true,
-              "sentence": "Change the path trasformation of _PARAM0_ to origin _PARAM2_; _PARAM3_ scale by _PARAM4_ and a rotation of _PARAM5_°",
+              "sentence": "Change the path trasformation of _PARAM0_ to a scaling of _PARAM2_ and a rotation of _PARAM3_°",
               "events": [
-                {
-                  "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [],
-                  "actions": []
-                },
                 {
                   "type": "BuiltinCommonInstructions::JsCode",
                   "inlineCode": [
                     "const behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");",
                     "const behavior = objects[0].getBehavior(behaviorName);",
                     "",
+                    "/** @type {number} */",
                     "const scale = eventsFunctionContext.getArgument(\"Scale\");",
+                    "/** @type {number} */",
                     "const angle = eventsFunctionContext.getArgument(\"Angle\");",
                     "",
-                    "/** @type {gdjs.AffineTransformation} */",
-                    "const transformation = behavior.curvedMovementTransformation || new gdjs.AffineTransformation()",
-                    "transformation.setToScale(scale, scale);",
-                    "transformation.rotate(angle / 180 * Math.PI);",
+                    "behavior.curvedMovementExtension = behavior.curvedMovementExtension || {",
+                    "    transformation: new gdjs.AffineTransformation(),",
+                    "    scale,",
+                    "    angle,",
+                    "};",
+                    "behavior.curvedMovementExtension.scale = scale;",
+                    "behavior.curvedMovementExtension.angle = angle;",
                     "",
-                    "behavior.curvedMovementTransformation = transformation;"
+                    "/** @type {gdjs.AffineTransformation} */",
+                    "const transformation = behavior.curvedMovementExtension.transformation;",
+                    "transformation.setToScale(scale, scale);",
+                    "transformation.rotate(angle / 180 * Math.PI);"
                   ],
                   "parameterObjects": "Object",
                   "useStrict": true,
@@ -25080,16 +25486,6 @@
                   "name": "Behavior",
                   "supplementaryInformation": "CurvedMovement::SpeedPathMovement",
                   "type": "behavior"
-                },
-                {
-                  "description": "Origin X",
-                  "name": "OriginX",
-                  "type": "expression"
-                },
-                {
-                  "description": "Origin Y",
-                  "name": "OriginY",
-                  "type": "expression"
                 },
                 {
                   "description": "Scale",
@@ -25179,11 +25575,9 @@
                       "parameters": [
                         "Object",
                         "Behavior",
-                        "Object.X()",
-                        "Object.Y()",
                         "PathScale",
                         "PathAngle",
-                        ""
+                        "PathScale"
                       ]
                     },
                     {
@@ -25793,6 +26187,61 @@
                 }
               ],
               "objectGroups": []
+            },
+            {
+              "description": "Check if the transformation to apply to the path is up to date according to properties values.",
+              "fullName": "Path transformation up to date",
+              "functionType": "Condition",
+              "name": "IsTransformationUpToDate",
+              "private": true,
+              "sentence": "The path trasformation of _PARAM0_ is a scaling of _PARAM2_ and a rotation of _PARAM3_°",
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::JsCode",
+                  "inlineCode": [
+                    "const behaviorName = eventsFunctionContext.getBehaviorName(\"Behavior\");",
+                    "const behavior = objects[0].getBehavior(behaviorName);",
+                    "",
+                    "/** @type {number} */",
+                    "const scale = eventsFunctionContext.getArgument(\"Scale\");",
+                    "/** @type {number} */",
+                    "const angle = eventsFunctionContext.getArgument(\"Angle\");",
+                    "",
+                    "eventsFunctionContext.returnValue =",
+                    "    behavior.curvedMovementExtension &&",
+                    "    behavior.curvedMovementExtension.scale === scale &&",
+                    "    behavior.curvedMovementExtension.angle === angle;",
+                    ""
+                  ],
+                  "parameterObjects": "Object",
+                  "useStrict": true,
+                  "eventsSheetExpanded": true
+                }
+              ],
+              "parameters": [
+                {
+                  "description": "Object",
+                  "name": "Object",
+                  "type": "object"
+                },
+                {
+                  "description": "Behavior",
+                  "name": "Behavior",
+                  "supplementaryInformation": "CurvedMovement::SpeedPathMovement",
+                  "type": "behavior"
+                },
+                {
+                  "description": "Scale",
+                  "name": "Scale",
+                  "type": "expression"
+                },
+                {
+                  "description": "Angle",
+                  "name": "Angle",
+                  "type": "expression"
+                }
+              ],
+              "objectGroups": []
             }
           ],
           "eventsFunctionsFolderStructure": {
@@ -25862,6 +26311,9 @@
               },
               {
                 "functionName": "SetTransformation"
+              },
+              {
+                "functionName": "IsTransformationUpToDate"
               },
               {
                 "functionName": "InitializeMovement"
@@ -25986,14 +26438,14 @@
               "name": "Y"
             },
             {
-              "value": "",
+              "value": "0",
               "type": "Number",
               "label": "",
               "hidden": true,
               "name": "PathAngle"
             },
             {
-              "value": "",
+              "value": "1",
               "type": "Number",
               "label": "",
               "hidden": true,
@@ -27065,6 +27517,17 @@
                     "RoadPosition",
                     "RoadCenterDelta"
                   ]
+                },
+                {
+                  "type": {
+                    "value": "Scene3D::Base3DBehavior::SetZ"
+                  },
+                  "parameters": [
+                    "Object",
+                    "Object3D",
+                    "=",
+                    "1"
+                  ]
                 }
               ]
             }
@@ -27074,7 +27537,7 @@
               "description": "",
               "name": "Object",
               "supplementaryInformation": "Scene3D::Model3DObject",
-              "type": "objectList"
+              "type": "objectListOrEmptyIfJustDeclared"
             },
             {
               "description": "",
@@ -27681,6 +28144,34 @@
                             "RoadCenterDelta",
                             "=",
                             "clamp(RoadCenterDelta, -24, 24)"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Comment",
+                      "color": {
+                        "b": 109,
+                        "g": 230,
+                        "r": 255,
+                        "textB": 0,
+                        "textG": 0,
+                        "textR": 0
+                      },
+                      "comment": "The multiplayer behavior might have set the car position that already take into account latheral position.\nSet back the car in the middle of the road to avoid to add the lateral offset a 2nd time."
+                    },
+                    {
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "CurvedMovement::SpeedPathMovement::UpdatePosition"
+                          },
+                          "parameters": [
+                            "Object",
+                            "SpeedPathMovement",
+                            ""
                           ]
                         }
                       ]
@@ -28790,6 +29281,7 @@
           "fullName": "Car input mapper",
           "helpPath": "",
           "iconUrl": "",
+          "isSynchronizedOverNetworkByDefault": false,
           "name": "CarInputMapper",
           "objectType": "",
           "previewIconUrl": "",
@@ -36264,18 +36756,7 @@
                       ]
                     }
                   ],
-                  "actions": [
-                    {
-                      "type": {
-                        "value": "DebuggerTools::ConsoleLog"
-                      },
-                      "parameters": [
-                        "TargetOrientation",
-                        "\"info\"",
-                        ""
-                      ]
-                    }
-                  ],
+                  "actions": [],
                   "events": [
                     {
                       "type": "BuiltinCommonInstructions::Comment",
