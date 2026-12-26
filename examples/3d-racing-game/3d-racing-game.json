@@ -2247,18 +2247,25 @@
                 "360",
                 ""
               ]
-            },
-            {
-              "type": {
-                "value": "Multiplayer::SetObjectsSynchronizationRate"
-              },
-              "parameters": [
-                "=",
-                "30"
-              ]
             }
           ],
           "events": [
+            {
+              "disabled": true,
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [],
+              "actions": [
+                {
+                  "type": {
+                    "value": "Multiplayer::SetObjectsSynchronizationRate"
+                  },
+                  "parameters": [
+                    "=",
+                    "30"
+                  ]
+                }
+              ]
+            },
             {
               "colorB": 228,
               "colorG": 176,
@@ -2270,19 +2277,7 @@
               "events": [
                 {
                   "type": "BuiltinCommonInstructions::Standard",
-                  "conditions": [
-                    {
-                      "type": {
-                        "value": "SceneInstancesCount"
-                      },
-                      "parameters": [
-                        "",
-                        "RoadTile",
-                        "=",
-                        "0"
-                      ]
-                    }
-                  ],
+                  "conditions": [],
                   "actions": [],
                   "events": [
                     {
@@ -2409,6 +2404,115 @@
                                     "0",
                                     ""
                                   ]
+                                }
+                              ]
+                            },
+                            {
+                              "disabled": true,
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [],
+                              "actions": [
+                                {
+                                  "type": {
+                                    "value": "Car::CreateCar"
+                                  },
+                                  "parameters": [
+                                    "",
+                                    "YellowOpponent",
+                                    "Car",
+                                    "\"Road\"",
+                                    "100",
+                                    "6",
+                                    ""
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "disabled": true,
+                              "type": "BuiltinCommonInstructions::Standard",
+                              "conditions": [],
+                              "actions": [],
+                              "events": [
+                                {
+                                  "type": "BuiltinCommonInstructions::Repeat",
+                                  "repeatExpression": "3",
+                                  "conditions": [],
+                                  "actions": [
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "BlueOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 200",
+                                        "-6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "WhiteOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 300",
+                                        "6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "GreenOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 400",
+                                        "-6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "Car::CreateCar"
+                                      },
+                                      "parameters": [
+                                        "",
+                                        "BlackOpponent",
+                                        "Car",
+                                        "\"Road\"",
+                                        "deltaPathPosition + 500",
+                                        "6",
+                                        ""
+                                      ]
+                                    },
+                                    {
+                                      "type": {
+                                        "value": "SetNumberVariable"
+                                      },
+                                      "parameters": [
+                                        "deltaPathPosition",
+                                        "+",
+                                        "500"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ],
+                              "variables": [
+                                {
+                                  "name": "deltaPathPosition",
+                                  "type": "number",
+                                  "value": 0
                                 }
                               ]
                             },
@@ -2609,7 +2713,7 @@
                 "value": "DebuggerTools::ConsoleLog"
               },
               "parameters": [
-                "\"Opponents: \" + ToString(SceneInstancesCount(Opponent))",
+                "\"Length: \" + ToString(Opponent.SpeedPathMovement::PositionOnPath())",
                 "\"info\"",
                 ""
               ]
@@ -27616,6 +27720,54 @@
                   "actions": [],
                   "events": [
                     {
+                      "disabled": true,
+                      "type": "BuiltinCommonInstructions::Standard",
+                      "conditions": [],
+                      "actions": [
+                        {
+                          "type": {
+                            "value": "SetNumberVariable"
+                          },
+                          "parameters": [
+                            "speed",
+                            "=",
+                            "Object.SpeedPathMovement::Speed()"
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
+                          },
+                          "parameters": [
+                            "Object",
+                            "SpeedPathMovement",
+                            "=",
+                            "Other.SpeedPathMovement2:: Speed()",
+                            ""
+                          ]
+                        },
+                        {
+                          "type": {
+                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
+                          },
+                          "parameters": [
+                            "Other",
+                            "SpeedPathMovement2",
+                            "=",
+                            "speed",
+                            ""
+                          ]
+                        }
+                      ],
+                      "variables": [
+                        {
+                          "name": "speed",
+                          "type": "number",
+                          "value": 0
+                        }
+                      ]
+                    },
+                    {
                       "type": "BuiltinCommonInstructions::Standard",
                       "conditions": [
                         {
@@ -27719,6 +27871,132 @@
             }
           ],
           "objectGroups": []
+        },
+        {
+          "fullName": "Cars getting closer",
+          "functionType": "Condition",
+          "name": "AreGettingCloser",
+          "sentence": "_PARAM1_ and _PARAM4_ are getting closer to each other",
+          "events": [
+            {
+              "type": "BuiltinCommonInstructions::Standard",
+              "conditions": [
+                {
+                  "type": {
+                    "value": "CurvedMovement::SpeedPathMovement::PositionOnPath"
+                  },
+                  "parameters": [
+                    "Object",
+                    "SpeedPathMovement",
+                    "<",
+                    "Other.SpeedPathMovement2::PositionOnPath()",
+                    ""
+                  ]
+                }
+              ],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CurvedMovement::SpeedPathMovement::Speed"
+                      },
+                      "parameters": [
+                        "Object",
+                        "SpeedPathMovement",
+                        ">",
+                        "Other.SpeedPathMovement2::Speed()",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetReturnBoolean"
+                      },
+                      "parameters": [
+                        "True"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "BuiltinCommonInstructions::Else",
+              "conditions": [],
+              "actions": [],
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CurvedMovement::SpeedPathMovement::Speed"
+                      },
+                      "parameters": [
+                        "Object",
+                        "SpeedPathMovement",
+                        "<",
+                        "Other.SpeedPathMovement2::Speed()",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetReturnBoolean"
+                      },
+                      "parameters": [
+                        "True"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "parameters": [
+            {
+              "description": "Car",
+              "name": "Object",
+              "type": "objectList"
+            },
+            {
+              "description": "Car movement",
+              "name": "Car",
+              "supplementaryInformation": "Car::Car",
+              "type": "behavior"
+            },
+            {
+              "description": "Movement on a curve (speed-based)",
+              "name": "SpeedPathMovement",
+              "supplementaryInformation": "CurvedMovement::SpeedPathMovement",
+              "type": "behavior"
+            },
+            {
+              "description": "Other car",
+              "name": "Other",
+              "type": "objectList"
+            },
+            {
+              "description": "Car movement",
+              "name": "Car2",
+              "supplementaryInformation": "Car::Car",
+              "type": "behavior"
+            },
+            {
+              "description": "Movement on a curve (speed-based)",
+              "name": "SpeedPathMovement2",
+              "supplementaryInformation": "CurvedMovement::SpeedPathMovement",
+              "type": "behavior"
+            }
+          ],
+          "objectGroups": []
         }
       ],
       "eventsFunctionsFolderStructure": {
@@ -27726,6 +28004,9 @@
         "children": [
           {
             "functionName": "Bounce"
+          },
+          {
+            "functionName": "AreGettingCloser"
           },
           {
             "functionName": "CreateCar"
