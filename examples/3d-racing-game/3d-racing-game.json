@@ -2388,26 +2388,6 @@
                           ],
                           "events": [
                             {
-                              "type": "BuiltinCommonInstructions::Standard",
-                              "conditions": [],
-                              "actions": [
-                                {
-                                  "type": {
-                                    "value": "Car::CreateCar"
-                                  },
-                                  "parameters": [
-                                    "",
-                                    "Player",
-                                    "Car",
-                                    "\"Road\"",
-                                    "0",
-                                    "0",
-                                    ""
-                                  ]
-                                }
-                              ]
-                            },
-                            {
                               "disabled": true,
                               "type": "BuiltinCommonInstructions::Standard",
                               "conditions": [],
@@ -2646,8 +2626,15 @@
                           ]
                         },
                         {
-                          "type": "BuiltinCommonInstructions::Else",
-                          "conditions": [],
+                          "type": "BuiltinCommonInstructions::Standard",
+                          "conditions": [
+                            {
+                              "type": {
+                                "value": "Multiplayer::IsLobbyGameRunning"
+                              },
+                              "parameters": []
+                            }
+                          ],
                           "actions": [
                             {
                               "type": {
@@ -2658,8 +2645,8 @@
                                 "Player",
                                 "Car",
                                 "\"Road\"",
-                                "SceneInstancesCount(Player) * 50",
-                                "0",
+                                "-50 * max(0, Multiplayer::CurrentPlayerNumber() - 1)",
+                                "-6 + 12 * mod(Multiplayer::CurrentPlayerNumber() - 1, 2)",
                                 ""
                               ]
                             },
@@ -2681,14 +2668,34 @@
                                 "Car",
                                 ""
                               ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BuiltinCommonInstructions::Else",
+                          "conditions": [],
+                          "actions": [
+                            {
+                              "type": {
+                                "value": "Car::CreateCar"
+                              },
+                              "parameters": [
+                                "",
+                                "Player",
+                                "Car",
+                                "\"Road\"",
+                                "0",
+                                "0",
+                                ""
+                              ]
                             },
                             {
                               "type": {
-                                "value": "DebuggerTools::ConsoleLog"
+                                "value": "Car::Car::Move"
                               },
                               "parameters": [
-                                "\"Join the game\"",
-                                "\"info\"",
+                                "Player",
+                                "Car",
                                 ""
                               ]
                             }
@@ -27656,6 +27663,18 @@
                     "=",
                     "1"
                   ]
+                },
+                {
+                  "type": {
+                    "value": "Car::Car::SetIdentifier"
+                  },
+                  "parameters": [
+                    "Object",
+                    "Car",
+                    "=",
+                    "RoadPosition * 100 + RoadCenterDelta",
+                    ""
+                  ]
                 }
               ]
             }
@@ -27741,116 +27760,18 @@
                       ]
                     }
                   ],
-                  "actions": [],
-                  "events": [
+                  "actions": [
                     {
-                      "disabled": true,
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "SetNumberVariable"
-                          },
-                          "parameters": [
-                            "speed",
-                            "=",
-                            "Object.SpeedPathMovement::Speed()"
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
-                          },
-                          "parameters": [
-                            "Object",
-                            "SpeedPathMovement",
-                            "=",
-                            "Other.SpeedPathMovement2:: Speed()",
-                            ""
-                          ]
-                        },
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
-                          },
-                          "parameters": [
-                            "Other",
-                            "SpeedPathMovement2",
-                            "=",
-                            "speed",
-                            ""
-                          ]
-                        }
-                      ],
-                      "variables": [
-                        {
-                          "name": "speed",
-                          "type": "number",
-                          "value": 0
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::PositionOnPath"
-                          },
-                          "parameters": [
-                            "Object",
-                            "SpeedPathMovement",
-                            "<",
-                            "Other.SpeedPathMovement2::PositionOnPath()",
-                            ""
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
-                          },
-                          "parameters": [
-                            "Object",
-                            "SpeedPathMovement",
-                            "=",
-                            "max(0, Object.SpeedPathMovement:: Speed() - 100)",
-                            ""
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BuiltinCommonInstructions::Standard",
-                      "conditions": [
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::PositionOnPath"
-                          },
-                          "parameters": [
-                            "Object",
-                            "SpeedPathMovement",
-                            ">",
-                            "Other.SpeedPathMovement2::PositionOnPath()",
-                            ""
-                          ]
-                        }
-                      ],
-                      "actions": [
-                        {
-                          "type": {
-                            "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
-                          },
-                          "parameters": [
-                            "Object",
-                            "SpeedPathMovement",
-                            "=",
-                            "min(2 * Object.Car::MaxSpeed(), Object.SpeedPathMovement:: Speed() + 100)",
-                            ""
-                          ]
-                        }
+                      "type": {
+                        "value": "Car::Car::AddCollision"
+                      },
+                      "parameters": [
+                        "Object",
+                        "Car",
+                        "Other",
+                        "Car2",
+                        "SpeedPathMovement2",
+                        ""
                       ]
                     }
                   ]
@@ -28165,6 +28086,71 @@
                     "textR": 0
                   },
                   "comment": "doStepPreEvents is not used because these events must be executed after the \"Curved Movement\" extension to fix the position not being at the center of the object."
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "NumberVariable"
+                      },
+                      "parameters": [
+                        "OldCollidingCarIdentifier",
+                        "!=",
+                        "CollidingCarIdentifier"
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "CurvedMovement::SpeedPathMovement::SetSpeed"
+                      },
+                      "parameters": [
+                        "Object",
+                        "SpeedPathMovement",
+                        "=",
+                        "clamp(Object.SpeedPathMovement:: Speed() + CollisionSpeedDelta, 0, 2 * MaxSpeed)",
+                        ""
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "OldCollidingCarIdentifier",
+                        "=",
+                        "CollidingCarIdentifier"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "CollisionSpeedDelta",
+                        "=",
+                        "0"
+                      ]
+                    },
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "CollidingCarIdentifier",
+                        "=",
+                        "0"
+                      ]
+                    }
+                  ]
                 },
                 {
                   "colorB": 228,
@@ -29292,6 +29278,200 @@
                 }
               ],
               "objectGroups": []
+            },
+            {
+              "fullName": "",
+              "functionType": "Action",
+              "name": "AddCollision",
+              "sentence": "",
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "CollidingCarIdentifier",
+                        "=",
+                        "Other.Car::Identifier()"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CurvedMovement::SpeedPathMovement::PositionOnPath"
+                      },
+                      "parameters": [
+                        "Object",
+                        "SpeedPathMovement",
+                        "<",
+                        "Other.SpeedPathMovement2::PositionOnPath()",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "CollisionSpeedDelta",
+                        "=",
+                        "min(Other. SpeedPathMovement2::Speed() - Object. SpeedPathMovement::Speed(), -100)"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [
+                    {
+                      "type": {
+                        "value": "CurvedMovement::SpeedPathMovement::PositionOnPath"
+                      },
+                      "parameters": [
+                        "Object",
+                        "SpeedPathMovement",
+                        ">",
+                        "Other.SpeedPathMovement2::PositionOnPath()",
+                        ""
+                      ]
+                    }
+                  ],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "CollisionSpeedDelta",
+                        "=",
+                        "max(Other. SpeedPathMovement2::Speed() - Object. SpeedPathMovement::Speed(), 100)"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "parameters": [
+                {
+                  "description": "Object",
+                  "name": "Object",
+                  "type": "object"
+                },
+                {
+                  "description": "Behavior",
+                  "name": "Behavior",
+                  "supplementaryInformation": "Car::Car",
+                  "type": "behavior"
+                },
+                {
+                  "description": "Other car",
+                  "name": "Other",
+                  "type": "objectList"
+                },
+                {
+                  "description": "Car movement",
+                  "name": "Car",
+                  "supplementaryInformation": "Car::Car",
+                  "type": "behavior"
+                },
+                {
+                  "description": "Movement on a curve (speed-based)",
+                  "name": "SpeedPathMovement2",
+                  "supplementaryInformation": "CurvedMovement::SpeedPathMovement",
+                  "type": "behavior"
+                }
+              ],
+              "objectGroups": []
+            },
+            {
+              "description": "the identifier of the object.",
+              "fullName": "Identifier",
+              "functionType": "ExpressionAndCondition",
+              "name": "Identifier",
+              "private": true,
+              "sentence": "the identifier",
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetReturnNumber"
+                      },
+                      "parameters": [
+                        "Identifier"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "expressionType": {
+                "type": "expression"
+              },
+              "parameters": [
+                {
+                  "description": "Object",
+                  "name": "Object",
+                  "type": "object"
+                },
+                {
+                  "description": "Behavior",
+                  "name": "Behavior",
+                  "supplementaryInformation": "Car::Car",
+                  "type": "behavior"
+                }
+              ],
+              "objectGroups": []
+            },
+            {
+              "fullName": "",
+              "functionType": "ActionWithOperator",
+              "getterName": "Identifier",
+              "name": "SetIdentifier",
+              "private": true,
+              "sentence": "",
+              "events": [
+                {
+                  "type": "BuiltinCommonInstructions::Standard",
+                  "conditions": [],
+                  "actions": [
+                    {
+                      "type": {
+                        "value": "SetNumberVariable"
+                      },
+                      "parameters": [
+                        "Identifier",
+                        "=",
+                        "Value"
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "parameters": [
+                {
+                  "description": "Object",
+                  "name": "Object",
+                  "type": "object"
+                },
+                {
+                  "description": "Behavior",
+                  "name": "Behavior",
+                  "supplementaryInformation": "Car::Car",
+                  "type": "behavior"
+                }
+              ],
+              "objectGroups": []
             }
           ],
           "eventsFunctionsFolderStructure": {
@@ -29346,6 +29526,15 @@
               },
               {
                 "functionName": "GoStraight"
+              },
+              {
+                "functionName": "AddCollision"
+              },
+              {
+                "functionName": "Identifier"
+              },
+              {
+                "functionName": "SetIdentifier"
               }
             ]
           },
@@ -29421,6 +29610,33 @@
               "type": "Number",
               "label": "Centrifugal shift (in pixels per degree)",
               "name": "CentrifugalShift"
+            },
+            {
+              "value": "0",
+              "type": "Number",
+              "label": "",
+              "hidden": true,
+              "name": "CollisionSpeedDelta"
+            },
+            {
+              "value": "",
+              "type": "Number",
+              "label": "",
+              "hidden": true,
+              "name": "Identifier"
+            },
+            {
+              "value": "0",
+              "type": "Number",
+              "label": "",
+              "hidden": true,
+              "name": "OldCollidingCarIdentifier"
+            },
+            {
+              "value": "",
+              "type": "Number",
+              "label": "",
+              "name": "CollidingCarIdentifier"
             }
           ],
           "propertiesFolderStructure": {
@@ -29455,6 +29671,18 @@
               },
               {
                 "propertyName": "CentrifugalShift"
+              },
+              {
+                "propertyName": "Identifier"
+              },
+              {
+                "propertyName": "CollisionSpeedDelta"
+              },
+              {
+                "propertyName": "OldCollidingCarIdentifier"
+              },
+              {
+                "propertyName": "CollidingCarIdentifier"
               }
             ]
           }
